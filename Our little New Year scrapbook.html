@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our little New Year scrapbook</title>
+<meta name="claude:search" content="A cute New Year 2027 digital scrapbook for a partner. It has taped picture frames, a short letter, tap-to-open wishes and a confetti button on pastel paper.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#fdf0f3;--card:#fff;--ink:#43294a;--rose:#b83461;--tape:#f8d477bb;--mint:#cfeadf;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#241a35;--card:#33264a;--ink:#fbeaf2;--rose:#ff94b6;--mint:#294c48}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#241a35;--card:#33264a;--ink:#fbeaf2;--rose:#ff94b6;--mint:#294c48}
+body{margin:0;background:var(--paper) radial-gradient(#e8799f44 2px,transparent 2.5px) 0 0/28px 28px;color:var(--ink);font:400 1.05rem/1.6 Nunito,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:30rem;margin:auto;padding:1.5rem 1.25rem 4rem}
+h1,h2,figcaption,.letter b{font-family:Caveat,cursive;line-height:1.1}
+h1{font-size:3.6rem;margin:2.5rem 0 .5rem}
+h2{font-size:2.3rem;margin:3.5rem 0 1rem;color:var(--rose)}
+figure,.letter,details{background:var(--card);box-shadow:3px 5px 0 #0002;position:relative}
+figure{margin:2.5rem auto;width:85%;padding:.8rem .8rem .5rem;transform:rotate(-3deg)}
+figure:nth-of-type(even){transform:rotate(3deg)}
+figure::before,.letter::before{content:"";position:absolute;top:-12px;left:35%;width:30%;height:26px;background:var(--tape);transform:rotate(-4deg)}
+.photo{aspect-ratio:4/3;display:grid;place-items:center;background:var(--mint);font-size:4.5rem}
+figcaption{font-size:1.7rem;padding-top:.5rem}
+.letter{padding:2rem 1.5rem;text-align:left}
+.letter b{font-size:1.9rem}
+details{margin:.8rem 0;padding:1rem;border-radius:18px 6px}
+summary{cursor:pointer;font-weight:700}
+button{font:700 1.1rem Nunito,sans-serif;background:var(--rose);color:var(--paper);border:0;border-radius:99px;padding:.9rem 1.8rem;cursor:pointer}
+.c{position:fixed;top:-2rem;font-size:1.5rem;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.c{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Happy New Year, my favourite person</h1>
+<p>I made you a tiny scrapbook for 2027. Scroll slowly.</p>
+<figure><div class="photo">🧸</div><figcaption>you, being adorable</figcaption></figure>
+<figure><div class="photo">🍜</div><figcaption>us, always hungry</figcaption></figure>
+<figure><div class="photo">🌙</div><figcaption>talks that run too late</figcaption></figure>
+<h2>A little note</h2>
+<div class="letter">
+<p><b>Dear you,</b></p>
+<p>Thank you for making ordinary days feel softer. You make me laugh, and things feel easier with you around.</p>
+<p>In 2027 I want more of it: more walks, more snacks, more photos where one of us is blinking.</p>
+<p><b>Yours, always 💗</b></p>
+</div>
+<h2>Open one at a time</h2>
+<details><summary>💌 My wish for you</summary><p>A year that is kind to you, with lots of reasons to smile.</p></details>
+<details><summary>🌷 My promise</summary><p>I’ll be on your team, on good days and grumpy ones.</p></details>
+<details><summary>🎟️ A coupon</summary><p>One date of your choice. You pick, I show up with snacks.</p></details>
+<h2>Ready for 2027?</h2>
+<button type="button">Celebrate with me</button>
+<p id="msg" role="status"></p>
+</main>
+<script>
+document.querySelector('button').onclick=()=>{
+  document.getElementById('msg').textContent='Happy New Year! I’m so glad it’s you. 💗';
+  for(let i=0;i<40;i++){
+    const s=document.createElement('span');
+    s.className='c';s.textContent=['💗','✨','🎉','🌸'][i%4];
+    s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()+'s';
+    document.body.append(s);setTimeout(()=>s.remove(),4200);
+  }
+};
+</script>
+</body>
+</html>
