@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Gift for You 🎁</title>
+<meta name="claude:search" content="A New Year 2027 surprise gift website in a pastel scrapbook style. Open a gift box, tap hearts and stars, open an envelope and watch a celebration.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbdde4;--paper:#fffaf1;--ink:#5a3340;--red:#c93f57;--pink:#f6b8c6;--line:#f0d9d6;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#2b171f;--paper:#3b222c;--ink:#ffeef0;--red:#ff8095;--pink:#8d4a5d;--line:#54333f}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(var(--pink) 2px,transparent 2.5px) 0 0/28px 28px;color:var(--ink);font:1.2rem/1.5 "Patrick Hand",cursive;text-align:center;overflow-x:hidden}
+main{max-width:460px;margin:auto;padding:30px 14px 20px}
+section{display:none;position:relative;background:var(--paper);padding:34px 22px 28px;border-radius:6px;box-shadow:0 10px 30px #8a314a33;transform:rotate(-.6deg)}
+section.on{display:block;animation:in .6s ease}
+section::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:var(--pink);opacity:.85;transform:rotate(-3deg)}
+@keyframes in{from{opacity:0;transform:translateX(40px) rotate(2deg)}}
+h1{font:700 2.3rem/1.1 Caveat,cursive;color:var(--red);margin:0 0 14px}
+p{margin:0 0 14px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{background:var(--red);color:var(--paper);padding:11px 26px;border-radius:40px;margin-top:8px;box-shadow:0 4px 0 #0002}
+.big{font-size:5rem;line-height:1.2;display:inline-block;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(5deg)}}
+.opening{animation:pop .9s forwards}
+@keyframes pop{40%{transform:scale(1.4) rotate(-12deg)}to{transform:scale(2);opacity:0}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed var(--pink);border-radius:14px;padding:8px;font-size:1.1rem;line-height:1.3}
+.card b{font-size:3rem;font-weight:400}
+.card span{display:none}
+.card.open{border-style:solid;animation:flip .5s}
+.card.open b{display:none}.card.open span{display:block}
+@keyframes flip{from{transform:rotateY(90deg)}}
+.letter{text-align:left;font:600 1.45rem/32px Caveat,cursive;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.letter p{margin:0 0 32px}
+.reveal{display:none;margin-top:18px}
+.reveal.show{display:block;animation:in .7s}
+.env{font-size:6rem}
+</style>
+</head>
+<body>
+<main>
+<section>
+<div class="big" id="gift">🎁</div>
+<h1>Hey you! ❤️</h1>
+<p>I made a little something for you.</p>
+<p>Since we can't celebrate New Year together this time, I wanted to send you a little happiness in a different way.</p>
+<p>I hope this brings a smile to your face. 🥺</p>
+<button class="btn" id="openGift">Open Your Gift</button>
+</section>
+
+<section>
+<div class="big">💌</div>
+<h1>Just a little message</h1>
+<p>Happy New Year, my favourite person!</p>
+<p>I really hope this year brings us closer and gives us so many beautiful memories.</p>
+<p>I love our random conversations, our silly jokes, our little arguments and all those moments when we talk about absolutely nothing.</p>
+<p>I hope we never get tired of sharing our little everyday stories with each other. ❤️</p>
+</section>
+
+<section>
+<h1>Tap tap surprise 🎀</h1>
+<p>Tap each heart.</p>
+<div class="grid" id="hearts"></div>
+</section>
+
+<section>
+<h1>A little promise 🤍</h1>
+<div class="letter">
+<p>I have a little wish for us this year.</p>
+<p>No matter how difficult things get, I hope we always choose to understand each other.</p>
+<p>Let's never hide our problems from each other. Let's talk about everything, even the smallest things.</p>
+<p>When life gets difficult, I hope we become each other's support instead of facing everything alone.</p>
+<p>Let's celebrate each other's happiness, encourage each other's dreams and stay patient with each other.</p>
+<p>I don't expect every day to be perfect. I just hope we keep trying, together.</p>
+<p>And please, never stop telling me about your day, even the most boring little details. I love hearing them. ❤️</p>
+</div>
+<button class="btn" data-show="promise">Our Little Promise</button>
+<div class="reveal" id="promise"><div class="big">🤝</div><h1>We keep trying, together. ❤️</h1></div>
+</section>
+
+<section>
+<h1>My wishes for you ✨</h1>
+<p>Tap each star.</p>
+<div class="grid" id="stars"></div>
+<p style="margin-top:20px">More than anything, I want to see you happy, successful and proud of yourself.</p>
+<p>I'll always be cheering for you. ❤️</p>
+</section>
+
+<section>
+<h1>One little secret 🤭</h1>
+<button class="big env" id="env" aria-label="Open the envelope">✉️</button>
+<p id="hint">Tap the envelope to open it.</p>
+<div class="reveal" id="secret">
+<p>Okay, one little secret...</p>
+<p>Sometimes I miss you for absolutely no reason.</p>
+<p>Sometimes I just want to talk to you, hear about your day and tell you all the random things happening in mine.</p>
+<p>And yes, sometimes I get annoyed over silly things too. 😂</p>
+<p>But even on those days, you're still my favourite person to talk to.</p>
+<p>I love having you in my life. ❤️</p>
+</div>
+</section>
+
+<section>
+<div class="big">🧸<span style="font-size:.6em;margin-left:-.5em">❤️</span></div>
+<h1>Happy New Year, My Love! ❤️</h1>
+<p>Here's to another year of us.</p>
+<p>More laughter, more late-night conversations, more silly moments, more understanding and more beautiful memories.</p>
+<p>Whatever this year brings, I hope we face it together.</p>
+<p>Keep smiling, keep growing and never forget how special you are to me.</p>
+<p>I love you. ❤️</p>
+<button class="btn" data-show="hug">One Last Surprise</button>
+<div class="reveal" id="hug"><div class="big">🤗</div><h1>Sending you the biggest virtual hug!</h1><p>Wish I could celebrate this moment right beside you. 🧸❤️</p></div>
+</section>
+
+<nav style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+<button class="btn" id="back">Back</button><span id="count"></span><button class="btn" id="next">Next</button>
+</nav>
+</main>
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+<script>
+const $=id=>document.getElementById(id),pages=[...document.querySelectorAll('section')];
+let cur=0,timer;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function cards(id,icon,list){list.forEach((t,i)=>{const b=document.createElement('button');b.className='card';b.setAttribute('aria-label','Open surprise '+(i+1));b.innerHTML='<b>'+icon+'</b><span>'+t+'</span>';b.onclick=()=>{b.classList.add('open');b.removeAttribute('aria-label');burst(12)};$(id).appendChild(b)})}
+cards('hearts','💗',["Your smile is honestly one of my favourite things.","I love how your voice can make an ordinary day feel better.","I could listen to your random stories for hours.","You have no idea how happy a simple message from you can make me.","I hope you never stop sharing your little moments with me.","You are my favourite notification. 🤭","I love the way you make me feel understood.","Please keep that beautiful smile forever. ❤️"]);
+cards('stars','⭐',["I hope you achieve everything you dream of.","I hope you always have reasons to smile.","I hope life brings you endless happiness.","I hope you always believe in yourself.","I hope you never feel alone in difficult times.","I hope we keep growing together."]);
+
+const c=$('fx'),x=c.getContext('2d');let bits=[],running=false;
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+const colors=['#e8526b','#f6a5b8','#ffd27d','#fff1d6','#c93f57'];
+function add(px,py,vx,vy,ch){bits.push({px,py,vx,vy,ch,col:colors[Math.random()*5|0],life:90+Math.random()*50})}
+function burst(n,px=innerWidth/2,py=innerHeight/2){if(calm)return;for(let i=0;i<n;i++){const a=Math.random()*7,s=1+Math.random()*4;add(px,py,Math.cos(a)*s,Math.sin(a)*s-1)}if(!running){running=true;draw()}}
+function draw(){x.clearRect(0,0,c.width,c.height);bits=bits.filter(b=>b.life-->0);for(const b of bits){b.px+=b.vx;b.py+=b.vy;b.vy+=b.ch?0:.04;x.fillStyle=b.col;if(b.ch){x.font='22px serif';x.fillText(b.ch,b.px,b.py)}else x.fillRect(b.px,b.py,6,6)}if(bits.length)requestAnimationFrame(draw);else running=false}
+function party(){burst(70,innerWidth*(.15+Math.random()*.7),innerHeight*(.1+Math.random()*.4));if(!calm)for(let i=0;i<3;i++)add(Math.random()*innerWidth,innerHeight,0,-3-Math.random()*3,'❤️')}
+
+function go(n){cur=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>p.classList.toggle('on',i===cur));$('count').textContent=(cur+1)+' of '+pages.length;$('back').style.visibility=cur?'visible':'hidden';$('next').style.visibility=cur<pages.length-1?'visible':'hidden';scrollTo(0,0);clearInterval(timer);if(cur===pages.length-1){party();timer=setInterval(party,1100)}$('gift').classList.remove('opening')}
+$('back').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('openGift').onclick=()=>{$('gift').classList.add('opening');burst(80);setTimeout(()=>{if(cur===0)go(1)},900)};
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{const r=$(b.dataset.show);r.classList.add('show');burst(90);r.scrollIntoView({behavior:'smooth',block:'center'})});
+$('env').onclick=()=>{$('env').textContent='💌';$('hint').hidden=true;$('secret').classList.add('show');burst(40)};
+go(0);
+</script>
+</body>
+</html>
